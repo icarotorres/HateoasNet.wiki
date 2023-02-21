@@ -265,7 +265,7 @@ public class DictionaryHateoas : AbstractHateoas<ImmutableDictionary<string, obj
 }
 ```
 
-The `DictionaryHateoas` class provides the implementation of the abstract `GenerateCustom` method which generates a `ImmutableDictionary<string, object> of links with their respective href and method. This method is called by the base `AbstractHateoas<ImmutableDictionary<string, object>>` implementation of `IHateoas<ImmutableDictionary<string, object>>`. Its constructor takes an `IHateoas` root interface that knows how to generate links for any configured resource type.
+The `DictionaryHateoas` class provides the implementation of the abstract `GenerateCustom` method which generates a `ImmutableDictionary<string, object>` of links with their respective href and method. This method is called by the base `AbstractHateoas<ImmutableDictionary<string, object>>` implementation of `IHateoas<ImmutableDictionary<string, object>>`. Its constructor takes an `IHateoas` root interface that knows how to generate links for any configured resource type.
 
 ### Integration
 
