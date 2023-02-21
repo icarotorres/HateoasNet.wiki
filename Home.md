@@ -59,7 +59,7 @@ Here's a brief explanation of the methods and properties used in the configurati
 - `AddLink`: Adds a new link for a resource.
 - `HasRouteData`: Sets the route data
 
-# Separated IHateoasSourceBuilders configuration
+# Separated classes configuration
 By implementing the `IHateoasSourceBuilder` interface, you can easily define links for your resources and provide a HATEOAS API for your users. You can have different implementations in separated classes to configure your resources the way you find suitable to your project organization.
 
 ## Implementation
@@ -135,7 +135,7 @@ public void ConfigureServices(IServiceCollection services)
 
 The `context.ApplyConfiguration` method is used to apply the `IHateoasSourceBuilder<T>` objects to the `HateoasConfigurationContext` object. This method takes an instance of the `IHateoasSourceBuilder<T>` interface and applies the links defined by it to the corresponding resource.
 
-## Configuring HateoasNet with Assembly Discovery
+## Configuring with Assembly Discovery
 
 HateoasNet allows you to configure the `IHateoasSourceBuilder` implementations for your resources through assembly discovery. This is useful when you have a large number of resources and builders, and you want to avoid having to manually register each of them.
 
