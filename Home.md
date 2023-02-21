@@ -271,3 +271,23 @@ public class DictionaryHateoas : AbstractHateoas<ImmutableDictionary<string, obj
 The `DictionaryHateoas` class provides the implementation of the abstract `GenerateCustom` method which generates a `ImmutableDictionary<string, object> of links with their respective href and method. This method is called by the base `AbstractHateoas<ImmutableDictionary<string, object>>` implementation of `IHateoas<ImmutableDictionary<string, object>>`. Its constructor takes an `IHateoas` root interface that knows how to generate links for any configured resource type.
 
 ### Integration
+
+In addition to the built-in `IHateoas` interface, you can also create your own implementations of the `IHateoas<T>` interface to customize the generated HATEOAS links for specific T output types.
+
+To register the custom `IHateoas<T>` implementations, you can use the `RegisterAllCustomHateoas` extension method on the `IServiceCollection` object. Here's an example of how to register all custom `IHateoas<T>` implementations found in the assembly that contains you `Startup` class:
+
+```csharp
+using HateoasNet.DependencyInjection.Core;
+
+public void ConfigureServices(IServiceCollection services)
+{
+    // other registrations...
+
+    // optional step to register all custom IHateoas<T> implementations in separated files found in a given assemblies
+    services.RegisterAllCustomHateoas(new Assembly[] { typeof(Startup).Assembly }, ServiceLifetime.Scoped);
+
+    // other registrations...
+}
+```
+
+This code registers all custom `IHateoas<T>` implementations found in the assembly that contains the Startup class as `Scoped` services. You can replace `typeof(Startup).Assembly` with the assembly that contains your custom `IHateoas<T>` implementations.
