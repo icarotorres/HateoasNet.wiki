@@ -1,0 +1,12 @@
+# Welcome to the HateoasNet Usage wiki!
+- [Inline configuration]()
+- [Separated IHateoasSourceBuilders configuration]()
+  - [Implementation]()
+  - [Integration]()
+  - [Discovery from assemblies]()
+- [IHateoas Abstraction usage]()
+  - [Default interface]()
+  - [Custom generic interface]()
+    - [Implementation]()
+    - [Integration]()
+    - [Custom IHateoas<T> Abstraction usage]()
