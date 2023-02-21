@@ -52,7 +52,6 @@ public void ConfigureServices(IServiceCollection services)
 
 In this example, the configuration sets up links for the Member resource to get, update, promote or demote a member, leave or get a guild, as well as to get all members, invite or create a member.
 
-## Methods and Properties
 Here's a brief explanation of the methods and properties used in the configuration example:
 
 - `ConfigureHateoas`: Configures the HateoasNet package for the application.
@@ -98,8 +97,6 @@ public class MemberHateoasBuilder : IHateoasSourceBuilder<Member>
     }
 }
 ```
-
-### Methods
 
 - `Build(IHateoasSource<Member> resource)`:
 The Build method is the main method of the MemberHateoasBuilder class. It receives an instance of the IHateoasSource<Member> interface, which allows you to define links for the Member resource.
