@@ -61,8 +61,54 @@ Here's a brief explanation of the methods and properties used in the configurati
 - `HasRouteData`: Sets the route data
 
 # Separated IHateoasSourceBuilders configuration
+By implementing the `IHateoasSourceBuilder` interface, you can easily define links for your resources and provide a HATEOAS API for your users. You can have different implementations in separated classes to configure your resources the way you find suitable to your project organization.
 
 ## Implementation
+
+In the example, `MemberHateoasBuilder` is a class that implements the `IHateoasSourceBuilder` interface, allowing you to define links for a `Member` resource. This will allow you to define links for a Member resource using the `AddLink`, `HasRouteData` and `When` methods:
+
+```csharp
+using HateoasNet.Abstractions;
+
+public class MemberHateoasBuilder : IHateoasSourceBuilder<Member>
+{
+    public void Build(IHateoasSource<Member> resource)
+    {
+        resource.AddLink("get-member").HasRouteData(e => new { id = e.Id });
+        resource.AddLink("update-member").HasRouteData(e => new { id = e.Id });
+
+        resource
+            .AddLink("get-guild")
+            .HasRouteData(e => new { id = e.GuildId })
+            .When(e => e.GuildId != null);
+
+        resource
+            .AddLink("promote-member")
+            .HasRouteData(e => new { id = e.Id })
+            .When(e => e.GuildId != null && !e.IsGuildMaster);
+
+        resource
+            .AddLink("demote-member")
+            .HasRouteData(e => new { id = e.Id })
+            .When(e => e.GuildId != null && e.IsGuildMaster);
+
+        resource.AddLink("leave-guild")
+                .HasRouteData(e => new { id = e.Id })
+                .When(e => e.GuildId != null);
+    }
+}
+```
+
+## Methods
+
+- `Build(IHateoasSource<Member> resource)`:
+The Build method is the main method of the MemberHateoasBuilder class. It receives an instance of the IHateoasSource<Member> interface, which allows you to define links for the Member resource.
+- `AddLink(string rel)`:
+The AddLink method allows you to add a link to the Member resource. It receives a string parameter rel which represents the relationship of the link to the resource.
+- `HasRouteData(Func<T, object> routeData)`:
+The HasRouteData method allows you to specify the route data for the link. It receives a Func<T, object> parameter routeData which represents a function that returns the route data for the link.
+- `When(Func<T, bool> predicate)`:
+The When method allows you to specify a condition for the link to be added. It receives a Func<T, bool> parameter predicate which represents a function that returns a boolean value indicating whether the link should be added or not.
 
 ## Integration
 
