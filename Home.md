@@ -99,7 +99,7 @@ public class MemberHateoasBuilder : IHateoasSourceBuilder<Member>
 }
 ```
 
-## Methods
+### Methods
 
 - `Build(IHateoasSource<Member> resource)`:
 The Build method is the main method of the MemberHateoasBuilder class. It receives an instance of the IHateoasSource<Member> interface, which allows you to define links for the Member resource.
@@ -111,6 +111,32 @@ The HasRouteData method allows you to specify the route data for the link. It re
 The When method allows you to specify a condition for the link to be added. It receives a Func<T, bool> parameter predicate which represents a function that returns a boolean value indicating whether the link should be added or not.
 
 ## Integration
+
+HateoasNet provides the `IHateoasSourceBuilder<T>` interface for defining HATEOAS links for a particular resource type T. In the previous session, the `MemberHateoasBuilder` class implements `IHateoasSourceBuilder<Member>`, defining the links for a Member resource. The Build method of this interface adds the necessary links to the `IHateoasSource<Member>` object passed as an argument.
+
+Once all `IHateoasSourceBuilder<T>` objects have been defined, the next step is to apply them to your services. The `ConfigureHateoas` method is used to configure the HATEOAS options for a service. In the example, this method is called within the `ConfigureServices` method of a `Startup.cs` file.
+
+```csharp
+using HateoasNet.DependencyInjection.Core;
+
+public void ConfigureServices(IServiceCollection services)
+{
+    // other registrations...
+
+    // setup applying map configurations from classes in separated files
+    services.ConfigureHateoas(context => context
+        .ApplyConfiguration(new GuildHateoasBuilder())
+        .ApplyConfiguration(new ListGuildHateoasBuilder())
+        .ApplyConfiguration(new MemberHateoasBuilder())
+        .ApplyConfiguration(new ListMemberHateoasBuilder())
+        .ApplyConfiguration(new InviteHateoasBuilder())
+        .ApplyConfiguration(new InvitesHateoasBuilder()));
+
+    // other registrations...
+}
+```
+
+The `context.ApplyConfiguration` method is used to apply the `IHateoasSourceBuilder<T>` objects to the `HateoasConfigurationContext` object. This method takes an instance of the `IHateoasSourceBuilder<T>` interface and applies the links defined by it to the corresponding resource.
 
 ## Discovery from assemblies
 
