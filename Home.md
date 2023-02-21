@@ -138,7 +138,33 @@ public void ConfigureServices(IServiceCollection services)
 
 The `context.ApplyConfiguration` method is used to apply the `IHateoasSourceBuilder<T>` objects to the `HateoasConfigurationContext` object. This method takes an instance of the `IHateoasSourceBuilder<T>` interface and applies the links defined by it to the corresponding resource.
 
-## Discovery from assemblies
+## Configuring HateoasNet with Assembly Discovery
+
+HateoasNet allows you to configure the `IHateoasSourceBuilder` implementations for your resources through assembly discovery. This is useful when you have a large number of resources and builders, and you want to avoid having to manually register each of them.
+
+To use assembly discovery, you need to call the `ConfigureFromAssembly` method on the `IHateoasContext` object inside the `ConfigureHateoas` method in the `ConfigureServices` method of your `Startup` class.
+
+Here's an example of how to use assembly discovery:
+
+```csharp
+using HateoasNet.DependencyInjection.Core;
+
+public void ConfigureServices(IServiceCollection services)
+{
+    // other registrations...
+
+    // setup applying configurations from IHateoasSourceBuilder implementations in separated files found in a given assembly
+    services.ConfigureHateoas(context => context.ConfigureFromAssembly(typeof(GuildHateoasBuilder).Assembly));
+
+    // other registrations...
+}
+```
+
+The `ConfigureFromAssembly` method takes an `Assembly` object that represents the assembly where your `IHateoasSourceBuilder` implementations are located. In the example above, we're passing in the assembly that contains the `GuildHateoasBuilder` class. HateoasNet will then scan the assembly for any classes that implement the `IHateoasSourceBuilder` interface and automatically register them.
+
+Keep in mind that HateoasNet will only discover classes that implement the `IHateoasSourceBuilder` interface and have a default constructor. If you have builders that don't meet these criteria, you'll need to register them manually.
+
+With this approach, you can avoid the need to manually register each `IHateoasSourceBuilder` implementation in your application like in the previous session.
 
 # IHateoas Abstraction usage
 
